@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #F8F5EF;
+  color: #302B36;
+  padding: 60px 24px;
+}
+
+/* MAIN TITLE */
+h2 {
+  max-width: 900px;
+  margin: 0 auto 35px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -2px;
+  color: #30264A;
+  text-align: center;
+}
+
+h2::after {
+  content: '';
+  display: block;
+  width: 55px;
+  height: 5px;
+  background: #A786D8;
+  border-radius: 20px;
+  margin: 18px auto 0;
+}
+
+/* ACTIVITY CARD */
+.demo {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto 22px;
+  padding: 30px 34px;
+  background: #FFFFFF;
+  border: 1px solid #EAE4DD;
+  border-radius: 18px;
+  line-height: 1.9;
+  font-size: 0.95rem;
+  color: #625C68;
+  box-shadow: 0 5px 18px rgba(48, 38, 74, 0.035);
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease,
+              border-color 0.25s ease;
+}
+
+/* HOVER EFFECT */
+.demo:hover {
+  transform: translateY(-4px);
+  border-color: #C9B3E7;
+  box-shadow: 0 12px 28px rgba(48, 38, 74, 0.08);
+}
+
+/* ACTIVITY HEADING */
+.demo h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #30264A;
+  margin-bottom: 16px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #EEE9F3;
+}
+
+/* HEADING ACCENT */
+.demo h3::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 11px;
+  background: #A786D8;
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+
+/* PARAGRAPHS */
+.demo p {
+  margin: 8px 0;
+  color: #625C68;
+}
+
+/* BOLD VALUES */
+.demo p strong {
+  color: #30264A;
+}
+
+/* JSON OUTPUT */
+.demo pre {
+  margin-top: 15px;
+  padding: 20px;
+  background: #F5F0FA;
+  border: 1px solid #EAE0F3;
+  border-radius: 12px;
+  color: #654A88;
+  font-family: 'Consolas', monospace;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+  body {
+    padding: 35px 15px;
+  }
+
+  h2 {
+    font-size: 2rem;
+    letter-spacing: -1px;
+    margin-bottom: 28px;
+  }
+
+  .demo {
+    padding: 22px 20px;
+    margin-bottom: 16px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+  }
+
+  .demo h3 {
+    font-size: 1.05rem;
+  }
+
+  .demo pre {
+    font-size: 0.78rem;
+    padding: 14px;
+  }
+}

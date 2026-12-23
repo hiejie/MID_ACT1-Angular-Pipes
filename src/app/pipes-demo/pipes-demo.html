@@ -1,0 +1,100 @@
+<h2>Angular Pipes Demo</h2>
+
+<!-- Activity 1: no pipe vs. date pipe -->
+<div class="demo">
+  <h3>1. Date pipe</h3>
+  Without a pipe :- {{ presentDate }} <br />
+  Today's date :- {{ presentDate | date }}
+</div>
+
+<!-- Activity 2: date pipe with parameters -->
+<div class="demo">
+  <h3>2. Parameters in date</h3>
+  This is a short date :- {{ presentDate | date:'shortDate' }} <br />
+  This line shows the full date :- {{ presentDate | date:'fullDate' }} <br />
+  This will show a formatted date :- {{ presentDate | date:'MMM d, y (EEEE)' }} <br />
+  This indicates the hours and minutes :- {{ presentDate | date:'h:mm a' }} <br />
+  Prepared by :- Julia Andrea D. Pepito
+</div>
+
+<!-- Activity 3: chained pipes -->
+<div class="demo">
+  <h3>3. Chained pipes</h3>
+  Date with uppercase :- {{ presentDate | date:'fullDate' | uppercase }} <br />
+  Date with lowercase :- {{ presentDate | date:'medium' | lowercase }}
+</div>
+
+<!-- Activity 4: async pipe -->
+<div class="demo">
+  <h3>4. Async pipe</h3>
+  Seconds changing in Time :- {{ time$ | async | date:'mediumTime' }}
+</div>
+
+<!-- Activity 5: currency pipe -->
+<div class="demo">
+  <h3>5. Currency pipe</h3>
+  <p>Default (USD) :- {{ price | currency }}</p>
+  <p>Indian Rupee :- {{ price | currency:'INR' }}</p>
+  <p>Philippine Peso :- {{ price | currency:'PHP':'symbol-narrow' }}</p>
+  <p>Currency code :- {{ price | currency:'PHP':'code' }}</p>
+  <p>No decimals :- {{ price | currency:'PHP':'symbol-narrow':'1.0-0' }}</p>
+</div>
+
+<!-- Activity 6: slice pipe -->
+<div class="demo">
+  <h3>6. Slice pipe</h3>
+  <p>All fruits :- {{ fruits }}</p>
+  <p>Start index :- {{ fruits | slice:2 }}</p>
+  <p>Start and end index :- {{ fruits | slice:1:4 }}</p>
+  <p>Negative index :- {{ fruits | slice:-2 }}</p>
+  <p>Negative start and end index :- {{ fruits | slice:-4:-2 }}</p>
+  <p>First three letters of fruits :- {{ fruits | slice:0:3 }}</p>
+  <p>First three letters of my name :- {{ 'julia' | slice:0:3 }}</p>
+</div>
+
+<!-- Activity 7: decimal (number) pipe -->
+<div class="demo">
+  <h3>7. Decimal pipe</h3>
+  <p>{{ decimalNum1 | number }}</p>
+  <p>{{ decimalNum2 | number }}</p>
+  <p>Apply formatting :- {{ decimalNum1 | number:'3.1' }}</p>
+  <p>Apply formatting :- {{ decimalNum1 | number:'2.1-4' }}</p>
+  <p>Apply formatting :- {{ decimalNum2 | number:'1.4-4' }}</p>
+  <p>Apply formatting :- {{ decimalNum2 | number:'2.0-0' }}</p>
+</div>
+
+<!-- Activity 8: percent, titlecase and json pipes -->
+<div class="demo">
+  <h3>8. More built-in pipes</h3>
+  <p>Passing rate :- {{ passingRate | percent }}</p>
+  <p>Passing rate (1 decimal) :- {{ passingRate | percent:'1.1-1' }}</p>
+  <p>Student name :- {{ student.name | titlecase }}</p>
+  <pre>{{ student | json }}</pre>
+</div>
+
+<!-- Activity 9: keyvalue pipe -->
+<div class="demo">
+  <h3>9. KeyValue pipe</h3>
+  <p>Student Information:</p>
+
+  @for (item of student | keyvalue; track item.key) {
+    <p>{{ item.key }} : {{ item.value }}</p>
+  }
+  
+</div>
+
+<!-- Activity 10: i18nPlural pipe -->
+<div class="demo">
+  <h3>10. I18nPlural pipe</h3>
+
+ <p>{{ itemCount | i18nPlural: itemMapping }}</p>
+</div>
+
+<!-- Activity 11: i18nSelect pipe -->
+<div class="demo">
+  <h3>11. I18nSelect pipe</h3>
+
+  <p>
+    Hello, {{ studentGender | i18nSelect: genderMapping }}
+  </p>
+</div>
